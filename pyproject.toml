@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "barista-osd"
+version = "0.1.0"
+description = "Order status display for customers: preparing and now serving"
+requires-python = ">=3.11"
+dependencies = ["PySide6>=6.8", "httpx>=0.27", "keyring>=25"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6.10"]
+
+[project.scripts]
+barista-osd = "barista_osd.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+barista_osd = ["ui/qml/*", "ui/fonts/*", "ui/ready.wav"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
